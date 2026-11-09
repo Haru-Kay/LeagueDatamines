@@ -947,7 +947,7 @@
     "apiName": "ARAM_OkBoomerang",
     "name": "Ok Boomerang",
     "rarity": "Gold",
-    "desc": "<keywordMajor>Autocast</keywordMajor> throw a boomerang at a nearby enemy every @Cooldown@s.",
+    "desc": "<keywordMajor>Autocast</keywordMajor> throw a boomerang at a nearby enemy every @BaseCooldown@ seconds.",
     "tooltip": "<keywordMajor>Autocast</keywordMajor> a boomerang at a nearby enemy every @BaseCooldown@ seconds, dealing @Damage@ adaptive damage to enemies hit.<br><br>Damage Dealt: @f2@",
     "dataValues": {
       "BaseCooldown": 7.0
@@ -4691,59 +4691,6 @@
     ]
   },
   {
-    "id": 2034,
-    "apiName": "SharkTempest",
-    "name": "Shark Tempest",
-    "rarity": "Gold",
-    "desc": "Sharks circle your Snowball, <status>slowing</status> and damaging nearby enemies. When your Snowball hits a Champion, they become trapped in a shark storm!",
-    "tooltip": "<keyword>Sharks</keyword> circle your Snowball, <status>slowing</status> and dealing <magicDamage>@BaseDamageTotal@ magic damage</magicDamage> to enemies they pass through. If your Snowball hits a Champion, the Sharks attach to them and create a <keyword>Shark Tempest</keyword>, which deals <magicDamage>@AttachedDamagePerSecond@ magic damage</magicDamage> per second and <status>Slows nearby enemies by @SlowStrengthTT*100@% for @AttachedSlowDuration@ seconds</status>.",
-    "dataValues": {
-      "Range": 300.0,
-      "AttachedAOESize": 425.0,
-      "SlowDuration": 1.5,
-      "AttachedSlowDuration": 3.0,
-      "SlowStrengthTT": 0.4,
-      "SlowStrength": -0.4,
-      "AttachDuration": 3.0
-    },
-    "calculations": {
-      "AttachedDamagePerSecond": {
-        "mFormulaParts": [
-          {
-            "mEndValue": 90.0,
-            "mStartValue": 30.0,
-            "~class": "ByCharLevelInterpolationCalculationPart"
-          },
-          {
-            "mCoefficient": 0.25,
-            "mStat": 2,
-            "mStatFormula": 2,
-            "~class": "StatByCoefficientCalculationPart"
-          },
-          {
-            "mCoefficient": 0.15,
-            "~class": "StatByCoefficientCalculationPart"
-          }
-        ],
-        "~class": "GameCalculation"
-      },
-      "BaseDamageTotal": {
-        "mFormulaParts": [
-          {
-            "mEndValue": 200.0,
-            "mStartValue": 100.0,
-            "~class": "ByCharLevelInterpolationCalculationPart"
-          }
-        ],
-        "~class": "GameCalculation"
-      }
-    },
-    "icons": [
-      "assets/ux/kiwi/augments/icons/sharktempest_small.tex",
-      "assets/ux/kiwi/augments/icons/sharktempest_large.tex"
-    ]
-  },
-  {
     "id": 2043,
     "apiName": "NatureIsHealing",
     "name": "Nature is Healing",
@@ -6348,26 +6295,6 @@
     ]
   },
   {
-    "id": 2134,
-    "apiName": "SurgeField",
-    "name": "Surge Field",
-    "rarity": "Prismatic",
-    "desc": "On Ultimate cast, spawn a <keywordMajor>Zone</keywordMajor> that grants <scaleAbilityHaste>Ability Haste</scaleAbilityHaste> and <speed>Movement Speed</speed>. While inside, it fires missiles that deal <magicDamage>@MissileDamagePercent*100@% of your damage</magicDamage>.",
-    "tooltip": "On ultimate cast, spawn a <keywordMajor>Zone</keywordMajor> around you. While in it, gain <scaleAbilityHaste>@ZoneAbilityHaste@ Ability Haste</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% Movement Speed</speed>, and fire missiles that deal <magicDamage>@MissileDamagePercent*100@% of damage dealt</magicDamage> to enemies.<br><br>The <keywordMajor>Zone</keywordMajor> follows you the first time you leave it and expires after a short duration the second time you do so.<br><br>Missile Damage: @f1@",
-    "dataValues": {
-      "Buff_Duration": 6.0,
-      "Radius": 300.0,
-      "MissileDamagePercent": 0.2,
-      "ZoneMovementSpeed": 0.4,
-      "ZoneAbilityHaste": 50.0,
-      "MaxLevel": 1.0
-    },
-    "icons": [
-      "assets/ux/kiwi/augments/icons/surgefield_small.tex",
-      "assets/ux/kiwi/augments/icons/surgefield_large.tex"
-    ]
-  },
-  {
     "id": 2135,
     "apiName": "Overkill",
     "name": "Pin Cushion",
@@ -6423,63 +6350,6 @@
     "icons": [
       "assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.tex",
       "assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.tex"
-    ]
-  },
-  {
-    "id": 2137,
-    "apiName": "PatOnTheBack",
-    "name": "Pat On The Back",
-    "rarity": "Gold",
-    "desc": "Allies encourage you when you walk past, granting you a <shield>Shield</shield> and <speed>Movement Speed</speed>.",
-    "tooltip": "Allies encourage you when you walk past them, granting you <shield>@Calc_Shield@ Shield</shield> and <speed>@Calc_MS@ Movement Speed</speed> for @Buff_Duration@ seconds. This effect can stack.<br><br><rules>Each ally has a @Calc_Per_Target_Cooldown@ cooldown before they can pat you on the back again.<br><br>Encouragements Received: @f1.0@</rules>",
-    "dataValues": {
-      "Trigger_Radius": 200.0,
-      "Buff_Duration": 3.0
-    },
-    "calculations": {
-      "Calc_MS": {
-        "mDisplayAsPercent": true,
-        "mExpandedTooltipCalculationDisplay": 5,
-        "mFormulaParts": [
-          {
-            "mNumber": 0.3,
-            "~class": "NumberCalculationPart"
-          }
-        ],
-        "mSimpleTooltipCalculationDisplay": 5,
-        "~class": "GameCalculation"
-      },
-      "Calc_Per_Target_Cooldown": {
-        "mExpandedTooltipCalculationDisplay": 5,
-        "mFormulaParts": [
-          {
-            "mNumber": 9.0,
-            "~class": "NumberCalculationPart"
-          }
-        ],
-        "mSimpleTooltipCalculationDisplay": 5,
-        "~class": "GameCalculation"
-      },
-      "Calc_Shield": {
-        "mFormulaParts": [
-          {
-            "mEndValue": 150.0,
-            "mStartValue": 50.0,
-            "~class": "ByCharLevelInterpolationCalculationPart"
-          },
-          {
-            "mCoefficient": 0.25,
-            "mStat": 7,
-            "mStatFormula": 2,
-            "~class": "StatByCoefficientCalculationPart"
-          }
-        ],
-        "~class": "GameCalculation"
-      }
-    },
-    "icons": [
-      "assets/ux/kiwi/augments/icons/patontheback_small.tex",
-      "assets/ux/kiwi/augments/icons/patontheback_large.tex"
     ]
   },
   {
@@ -7217,7 +7087,7 @@
       "HealRange": 1200.0,
       "MaxRangeHealPercent": 0.5,
       "HealthPercentTrigger": 0.5,
-      "AuraCooldown": 90.0
+      "AuraCooldown": 70.0
     },
     "calculations": {
       "HealthThresholdTooltipPercent": {
@@ -7633,7 +7503,7 @@
         "mExpandedTooltipCalculationDisplay": 5,
         "mFormulaParts": [
           {
-            "mNumber": 0.8,
+            "mNumber": 1.0,
             "~class": "NumberCalculationPart"
           }
         ],
@@ -9008,8 +8878,8 @@
       }
     },
     "icons": [
-      "0xeedb9e5535d603ef",
-      "0x3ca461258ceb116d"
+      "assets/ux/kiwi/augments/icons/steadfastpresence_small.tex",
+      "assets/ux/kiwi/augments/icons/steadfastpresence_large.tex"
     ]
   },
   {
@@ -9045,8 +8915,8 @@
       }
     },
     "icons": [
-      "0x9f43dffb5db973d9",
-      "0xb91dbc9c1515b7a9"
+      "assets/ux/kiwi/augments/icons/mysticguard_small.tex",
+      "assets/ux/kiwi/augments/icons/mysticguard_large.tex"
     ]
   },
   {
@@ -9082,8 +8952,8 @@
       }
     },
     "icons": [
-      "0x31d86301c88b4a87",
-      "0xbb4b21b84aeaf33e"
+      "assets/ux/kiwi/augments/icons/fortified_small.tex",
+      "assets/ux/kiwi/augments/icons/fortified_large.tex"
     ]
   },
   {
