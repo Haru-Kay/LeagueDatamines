@@ -2199,7 +2199,7 @@
     "name": "ADAPt",
     "rarity": "Silver",
     "desc": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>. Gain <scaleAP>@APAmp*100@% Ability Power</scaleAP>.",
-    "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@APAmpCalcTooltip@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
+    "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@f2@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
     "dataValues": {
       "ConversionRate": 1.66666,
       "InverseRate": 0.6,
@@ -7172,8 +7172,8 @@
         "mDisplayAsPercent": true,
         "mFormulaParts": [
           {
-            "mEndValue": 1.0,
-            "mStartValue": 0.5,
+            "mEndValue": 0.6,
+            "mStartValue": 0.6,
             "~class": "ByCharLevelInterpolationCalculationPart"
           }
         ],
@@ -8746,8 +8746,8 @@
     "apiName": "ARAM_SlimeTime",
     "name": "Slime Time",
     "rarity": "Silver",
-    "desc": "Every few seconds <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
-    "tooltip": "Every @Cooldown@ seconds <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing>, while enemies destroy the blob.",
+    "desc": "Every few seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
+    "tooltip": "Every @Cooldown@ seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing> to you, while enemies destroy the blob.",
     "dataValues": {
       "Cooldown": 6.0,
       "Radius": 450.0,
@@ -8814,10 +8814,10 @@
   {
     "id": 3263,
     "apiName": "SteadfastPresence",
-    "name": "Steadfast Presence",
+    "name": "Steadfaster Presence",
     "rarity": "Gold",
-    "desc": "Gain bonus <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR> and <scaleTenacity>Tenacity</scaleTenacity>. This bonus increases when you're below @EmpoweredHealthPercentTooltip@ maximum Health.<br><br>",
-    "tooltip": "Gain @PassiveResistPercentTooltip@ bonus <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR> and <scaleTenacity>@PassiveTenacityTooltip@ Tenacity</scaleTenacity>. <br><br>Increased to @EmpoweredResistPercentTooltip@ <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR> and  <scaleTenacity>@EmpoweredTenacityTooltip@ Tenacity</scaleTenacity> while below @EmpoweredHealthPercentTooltip@ maximum Health.<br>",
+    "desc": "Gain bonus <scaleArmor>%i:scaleArmor% Armor</scaleArmor>, <scaleMR> %i:scaleMR% Magic Resist</scaleMR>, and <scaleTenacity>%i:scaleTenacity%Tenacity</scaleTenacity>. This bonus increases when you're below <scaleHealth>@EmpoweredHealthPercentTooltip@ maximum Health</scaleHealth>.<br><br>",
+    "tooltip": "Gain %i:scaleTenacity% <scaleTenacity>@PassiveTenacityTooltip@ Tenacity</scaleTenacity>. Increase your bonus <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> by @PassiveResistPercentTooltip@.  <br><br>Increased to @EmpoweredResistPercentTooltip@ <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR>, and %i:scaleTenacity% <scaleTenacity>@EmpoweredTenacityTooltip@ Tenacity</scaleTenacity> while below <scaleHealth>@EmpoweredHealthPercentTooltip@ maximum Health </scaleHealth>.<br>",
     "dataValues": {
       "PassiveResistPercent": 0.16,
       "EmpoweredResistPercent": 0.32,
@@ -8887,8 +8887,8 @@
     "apiName": "MysticGuard",
     "name": "Mystic Guard",
     "rarity": "Silver",
-    "desc": "Gain  <scaleMR>@Calc_FlatMR@ Magic Resist</scaleMR>, then increase your <scaleMR>bonus Magic Resist</scaleMR> by @Calc_BonusMRPercent@.",
-    "tooltip": "Gain <scaleMR>@Calc_FlatMR@ Magic Resist</scaleMR>, then increase your <scaleMR>bonus Magic Resist by @Calc_BonusMRPercent@.</scaleMR> <br><br><rules>Bonus <scaleMR>Magic Resist</scaleMR> gained: @f1@</rules>",
+    "desc": "Gain %i:scaleMR% <scaleMR>@Calc_FlatMR@ Magic Resist</scaleMR>, then increase your bonus <scaleMR>Magic Resist</scaleMR> by @Calc_BonusMRPercent@.",
+    "tooltip": "Gain %i:scaleMR% <scaleMR>@Calc_FlatMR@ Magic Resist</scaleMR>, then increase your bonus <scaleMR>Magic Resist</scaleMR> by @Calc_BonusMRPercent@. <br><br><rules>Bonus <scaleMR>Magic Resist</scaleMR> gained: @f1@</rules>",
     "dataValues": {
       "BonusMRPercent": 0.25,
       "FlatMR": 20.0
@@ -8924,8 +8924,8 @@
     "apiName": "Fortified",
     "name": "Fortified",
     "rarity": "Silver",
-    "desc": "Gain <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your <scaleArmor>bonus Armor</scaleArmor> by @Calc_BonusArmorPercent@.",
-    "tooltip": "Gain <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your <scaleArmor>bonus Armor by @Calc_BonusArmorPercent@.</scaleArmor><br><br><rules>Bonus <scaleArmor>Armor</scaleArmor> gained: @f1@</rules>",
+    "desc": "Gain %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your bonus <scaleArmor>Armor</scaleArmor> by @Calc_BonusArmorPercent@.",
+    "tooltip": "Gain %i:scaleArmor% <scaleArmor>@Calc_FlatArmor@ Armor</scaleArmor>, then increase your bonus <scaleArmor>Armor</scaleArmor> by @Calc_BonusArmorPercent@.<br><br><rules>Bonus <scaleArmor>Armor</scaleArmor> gained: @f1@</rules>",
     "dataValues": {
       "BonusArmorPercent": 0.25,
       "FlatArmor": 20.0
