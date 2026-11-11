@@ -1,158 +1,98 @@
 **Just a reminder that PBE changes are not final and subject to change. Some changes, such as bugfixes, may not be able to be viewed. Also, I'm human. I make mistakes from time to time. Credit u/Kay-Haru.**
 
+## Voice Chat
+
+* Default keybinding for push to talk is now set to `C`.
+  * Stat/Range View: C -> Z
+  * Chat Peek: Z -> Ctrl + Z
+
 ## Summoner's Rift
 
-### Champions
+### Christmas!
 
-**Vel'Koz**
-
-* R Damage per Tick: 45/70/92.5 -> 45/70/95
-
-## ARAM: Mayhem
-
-### Augments
-
-**Bouncing Bees**
-
-* Bounce Damage: 50-100% original damage -> 60% original damage
-
-**Fortified (Silver)**
-
-* Gain 20 Armor, then increase your bonus Armor by 20%.
-
-**Group Hug**
-
-* Sharing Range: 500 -> 600
-
-**Mystic Guard (Silver)**
-
-* Gain 20 Magic Resist, then increase your bonus Magic Resist by 25%.
-
-**OK Boomerang**
-
-* No longer has a "hitEffect" on the return.
-  * Too much obfuscated by script files. Unable to tell anything here.
-
-**Salvation**
-
-* Cooldown: 90 seconds -> 70 seconds
-
-**Slime Time (Silver)**
-
-* Every 6 seconds Autocast a burst of slime from your body, dealing 40-80 plus 3-8% (+1.5% per 100 AP) (+1.5% per 100 bonus AD) max Health magic damage to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores 6-15% max Health, while enemies destroy the blob.
-
-**Steadfaster Presence (Gold)**
-
-* Gain 16% bonus Armor, Magic Resist and 20% Tenacity. Increased to 32% Armor, Magic Resist and 40% Tenacity while below 40% maximum Health.
-
-### Structures
-
-**Inhibitor Turret**
-
-* Armor + MR: 63 -> 57
-
-## Arena
-
-### Systems
-
-**Ranged Champion Ability Haste Bonus**
-
-* 20 -> 10
+* Summoner's Rift seems to be in Christmas mode already. Likely a mistake whoops.
 
 ### Champions
 
 **Annie**
 
-* Tibbers Aura Damage Reverted: 15/20/25 -> 8/12/16
+* Tibbers Aura Damage: 8/12/16 -> 10/15/20
+* Tibbers Health: 1150 (+50/250/300 (Levels 1/11/16) per level) (+50% AP) -> 1275 (+75/275/350 (Levels 1/11/16) per level) (+50% AP) (+150% bonus Health)
+* Tibbers AD: 30/45/60 -> 30/60/90
 
 **Azir**
 
-* W Primary Target Damage: Now scales with 30% bonus AD
+* Attack Range: 525 -> 550
+* W On-Hit Modifier: 50% -> 67%
 
-**Bel'Veth**
+**Bard**
 
-* R On-Hit Damage: Now scales with 1% AP
+* Q Damage: 80/120/160/200/240 (+80% AP) -> 80/125/170/215/260 (+100% AP)
 
-**Braum**
+**Ezreal**
 
-* P Stun Duration: 1.25/1.50/1.75 seconds -> 1.0/1.25/1.50 seconds
+* W Damage: .. (+100% bonus AD) (+90% AP) -> .. (+115% bonus AD) (+100% AP)
+* R Damage: 350/550/750 (+100% bonus AD) (+110% AP) -> 350/600/850 (+110% bonus AD) (+120% AP)
+  * Note 1: Minions/Monsters damage on tooltip is incorrect. It is using different values than the ones changed here.
+  * Note 2: Arena Ezreal still uses 150% total AD and 110% AP scaling. 
 
-**Cho'Gath**
+**Galio**
 
-* R Health per Stack Reverted: 100/150/200 -> 80/120/160
+* W Shield HP Ratio: 7.5/9.0/10.5/12.0/13.5 max Health -> 8/11/14/17/20% max Health
 
-**Kayn**
+**Gnar**
 
-* Rhaast Q % Health AD Ratio: 2.5% per 100 bonus AD -> 1.5% per 100 bonus AD
+* Mini Q AD Ratio: 125% AD -> 135% AD
+* Mega Q AD Ratio: 140% AD -> 150% AD
 
-**Lulu**
+**K'Sante**
 
-* Q Pix Repeat Target Modifier: 75% -> 125%
+* W Damage Reduction: 25% -> 25.0/27.5/30.0/32.5/35.0%
 
-**Nami**
+**Master Yi**
 
-* All W changes other than Healing AP Ratio reverted.
+* Q AD Ratio: 70% AD -> 60% AD
 
-**Seraphine**
+**Mel**
 
-* Q AP Ratio: 40% -> 50%
+* Q Follow Up Damage: 5/10/15/20/25 (+8% AP) -> 6/11/16/21/26 (+9% AP)
+* W Base Shield: 50/80/110/140/170 -> 50/90/130/170/210
+* W Base Damage: 35/40/45/50/55 -> 35/45/55/65/75
 
-**Skarner**
+**Vi**
 
-* W Cooldown: 8/7/6/5/4 seconds -> 9/8/7/6/5 seconds
-
-**Sona**
-
-* W AP Heal Ratio: 30% -> 20%
-
-**Taric**
-
-* E Cooldown: 19.0/17.5/16.0/14.5/13.0 seconds -> 16 seconds
-
-**Tristana**
-
-* W AP Ratio: 80% -> 120%
-
-**Vayne**
-
-* W Max Health True Damage: 4.0/4.5/5.0/5.5/6.0% -> 5%
-
-**Vladimir**
-
-* P Bonus Health: 160% AP -> 130% AP
-* P Bonus AP: 3.33% bonus Health -> 2% bonus Health
-
-**Yorick**
-
-* Ghoul Health: 70% -> 80%
-* Ghoul AD Ratio Reverted: 15% bonus AD -> 20% bonus AD
+* E Base Damage: 10/30/50/70/90 -> 10/35/60/85/110
 
 ### Items
 
-**Diadem of Songs**
+**Voltaic Cyclosword**
 
-* Healing: 0.8% bonus Mana Regen -> 1.6% bonus Mana Regen
+* Current Health Damage: 9% Melee | 7% Ranged -> 8% Melee | 6% Ranged
 
-**Iceborn Gauntlet**
+## ARAM: Mayhem
 
-* Spellblade damage now scales with 25% bonus Armor
+### Augments
 
-**Nashor's Tooth**
+**Firefox**
 
-* On-hit damage now scales with 150% Heal and Shield Power
+* Damage: 35-160 (+25% AP) (+25% bonus AD) -> 45-200 (+40% AP) (+25% bonus AD)
 
-**Night HArvester**
+**The Boom and the Bass**
 
-* Proc damage scales with 25% bonus AD again
+* Damage: 50-200 (+50% bonus AD) (+30% AP) -> 50-175 (+40% bonus AD) (+25% AP)
+* Ranged Damage: 25-100 (+25% bonus AD) (+15% AP) -> 25-87.5 (+20% bonus AD) (+12.5% AP)
 
-**Perplexity**
+## Arena
 
-* Now grants 500% Mana Regen
+### Champions
 
-**R*necarver**
+**Vayne**
 
-* Energize AP Ratio: 8% -> 7%
+* W Max Health True Damage: 5% -> 300/350/400/450/500% 
+  * Aellectris is already working on fixing it, oops.
 
-**Turbo Chemtank**
+### Items
 
-* Heal on Pickup: 20% max Health -> 16% max Health
+**Void Immolation**
+
+* Immolate Radius: 400 -> 375
