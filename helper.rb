@@ -24,17 +24,33 @@ def xxh3(s)
     return (hashInt & hashMask).to_s(16)
 end
 
-augs = {}
-File.open("aram/data/RewardGroup.json", 'rb') { |f| augs = JSON.parse(f.read) }
+dat = {}
+File.open('D:\CommunityDragon\aram\statanvils\statanvils.json', 'rb') { |f| dat = JSON.parse(f.read) }
 
-out = ""
-augs.each { |_, data|
-    name = data["internalName"].split("/")[-1]
-    rewards = []
-    data["rewards"].each { |reward|
-        rewards.push(reward["0x31c5f01c"])
-    }
-    out += "#{name}: " + rewards.join(", ") + "\n"
+spath = "Maps/ModeSpecificData/StatAnvils/"
+
+keys = []
+
+dat.each { |key, value|
+    case value["~class"]
+        when "SpellObject"
+            name ||= value["ObjectName"]
+            parent = name.split("Augment_")[1]
+            path = (spath + parent + "/" + name)
+        when "TooltipFormat"
+            next
+        else
+            name = value["AugmentNameId"]
+            path = (spath + name)
+    end
+    puts key if !name
+
+
+    puts "#{sprintf("%08x", fnv(path.downcase).to_i(16))} #{path}"
 }
 
-puts out
+success = dat.keys & keys
+fails = dat.keys - keys
+fails = keys - dat.keys
+
+p fails
