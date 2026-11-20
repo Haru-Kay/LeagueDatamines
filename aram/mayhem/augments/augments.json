@@ -2207,6 +2207,7 @@
     },
     "calculations": {
       "APAmpCalcTooltip": {
+        "mExpandedTooltipCalculationDisplay": 2,
         "mFormulaParts": [
           {
             "mDataValue": "APAmp",
@@ -6292,6 +6293,46 @@
     "icons": [
       "assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.tex",
       "assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.tex"
+    ]
+  },
+  {
+    "id": 2134,
+    "apiName": "SurgeField",
+    "name": "Surge Field",
+    "rarity": "Prismatic",
+    "desc": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor>that grant you <speed>Movement Speed</speed> and <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>. While inside, it fires missiles that deal <magicDamage>@MissileDamagePercent@ of your damage</magicDamage> and ",
+    "tooltip": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> for @Buff_Duration@ seconds. While in it, gain <speed>@ZoneMovementSpeed@ Movement Speed</speed>,<scaleAbilityHaste>@ZoneAbilityHaste@ Ability Haste</scaleAbilityHaste>. and fire missiles that deal <magicDamage>@MissileDamagePercent@ of damage dealt</magicDamage> to enemies.<br><br>Missile Damage: @f1@",
+    "dataValues": {
+      "Buff_Duration": 10.0,
+      "Radius": 360.0,
+      "ZoneAbilityHaste": 150.0,
+      "MaxLevel": 1.0
+    },
+    "calculations": {
+      "MissileDamagePercent": {
+        "mDisplayAsPercent": true,
+        "mFormulaParts": [
+          {
+            "mNumber": 0.3,
+            "~class": "NumberCalculationPart"
+          }
+        ],
+        "~class": "GameCalculation"
+      },
+      "ZoneMovementSpeed": {
+        "mDisplayAsPercent": true,
+        "mFormulaParts": [
+          {
+            "mNumber": 0.4,
+            "~class": "NumberCalculationPart"
+          }
+        ],
+        "~class": "GameCalculation"
+      }
+    },
+    "icons": [
+      "assets/ux/kiwi/augments/icons/surgefield_small.tex",
+      "assets/ux/kiwi/augments/icons/surgefield_large.tex"
     ]
   },
   {
