@@ -3129,8 +3129,8 @@
     "apiName": "BiggestSnowballEver",
     "name": "Biggest Snowball Ever",
     "rarity": "Prismatic",
-    "desc": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. Its size, <magicDamage>damage</magicDamage>, <status>Knocks Back</status> distance and <status>Stun</status> duration  scale with distance traveled.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
-    "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. Based on distance traveled, it <status>Stuns</status> enemy champions for up to @StunDuration@ second, deals an additional <magicDamage>@SnowballDamageMin@ to @SnowballDamage@ damage</magicDamage>. and <status>Knocks Back</status> enemy champions.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
+    "desc": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. It <status>Slows</status>, <status>Knocks Up</status> champions, and deals additional <magicDamage>damage</magicDamage>.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
+    "tooltip": "Gain @Haste@ Ability Haste on <spellName>Snowball</spellName>. <br><br>Your snowball is <attention>BIG</attention> and will pass through minions. It <status>Slows</status> enemies for @MoveSpeedModTooltip*100@% for @SlowDuration@ seconds, <status>Knocks Up</status> for @KnockUpDuration@ seconds, and deals an additional <magicDamage>@SnowballDamage@ damage</magicDamage>.<br><br><rules>If you don't have one, gain a <spellName>Snowball</spellName>.</rules>",
     "dataValues": {
       "MoveSpeedMod": -0.2,
       "SlowDuration": 2.0,
@@ -3138,26 +3138,9 @@
       "Haste": 100.0,
       "MoveSpeedModTooltip": 0.2,
       "APRatio": 0.6,
-      "bADRatio": 1.0,
-      "StunDuration": 1.0,
-      "MissileStartSpeedRatio": 0.4,
-      "MissileStartSizeRatio": 0.2,
-      "MissileGrowthDistanceRatio": 0.6,
-      "KnockbackDistance": 120.0,
-      "KnockbackSpeed": 500.0,
-      "MinStunDuration": 0.25,
-      "MinKnockbackDistance": 50.0,
-      "SnowballDamageMinPercent": 0.5
+      "bADRatio": 1.0
     },
     "calculations": {
-      "0xa3239fe6": {
-        "mModifiedGameCalculation": "SnowballDamage",
-        "mMultiplier": {
-          "mDataValue": "0x06ebf8bf",
-          "~class": "NamedDataValueCalculationPart"
-        },
-        "~class": "GameCalculationModified"
-      },
       "SnowballDamage": {
         "mFormulaParts": [
           {
@@ -3177,20 +3160,6 @@
           }
         ],
         "~class": "GameCalculation"
-      }
-    },
-    "add": {
-      "Augment_BiggestSnowballEver_GrowingMissile": {
-        "dataValues": {
-          "BigSnowball_MissileWidth": 180.0
-        },
-        "calcs": {}
-      },
-      "Augment_BiggestSnowballEver_GrowingBounce": {
-        "dataValues": {
-          "BigSnowball_MissileWidth": 180.0
-        },
-        "calcs": {}
       }
     },
     "icons": [
@@ -4849,7 +4818,7 @@
   },
   {
     "id": 2062,
-    "apiName": "Ability_SelfAOE_DoubleCast",
+    "apiName": "EchoCast",
     "name": "Echo Cast",
     "rarity": "Prismatic",
     "desc": "Casting your <font color='#F0C200'>@SpellName@</font> sends a clone toward your mouse position and recasts it.",
@@ -6331,8 +6300,8 @@
     "apiName": "SurgeField",
     "name": "Surge Field",
     "rarity": "Prismatic",
-    "desc": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> that grant you <speed>Movement Speed</speed> and <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>. While inside, it fires missiles that deal <magicDamage>@MissileDamagePercent@ of your damage</magicDamage> and ",
-    "tooltip": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> for @Buff_Duration@ seconds. While in it, gain <speed>@ZoneMovementSpeed@ Movement Speed</speed>, <scaleAbilityHaste>@ZoneAbilityHaste@ Basic Ability Haste</scaleAbilityHaste>, and fire missiles that deal <magicDamage>@MissileDamagePercent@ of damage dealt</magicDamage> to enemies.<br><br>You can recast the spell to teleport back to the <keywordMajor>Zone</keywordMajor>.<br><br>Missile Damage: @f1@",
+    "desc": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> that grants you <speed>Movement Speed</speed> and <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>. While you're inside, it fires missiles that deal <magicDamage>@MissileDamagePercent@ of your damage</magicDamage>.",
+    "tooltip": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> for @Buff_Duration@ seconds. While inside, gain <speed>@ZoneMovementSpeed@ Movement Speed</speed> and <scaleAbilityHaste>@ZoneAbilityHaste@ Basic Ability Haste</scaleAbilityHaste>, and fire missiles that deal <magicDamage>@MissileDamagePercent@ of damage dealt</magicDamage> to enemies.<br><br><rules>Cooldown starts when the Zone expires.</rules><br><br>Missile Damage: @f1@",
     "dataValues": {
       "Buff_Duration": 10.0,
       "Radius": 360.0,

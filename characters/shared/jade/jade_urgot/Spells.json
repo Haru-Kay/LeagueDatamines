@@ -1885,7 +1885,7 @@
         ],
         "movementComponent": {
           "mOffsetInitialTargetHeight": 150.0,
-          "mSpeed": 1300.0,
+          "mSpeed": 1600.0,
           "mStartBoneName": "L_Weapon",
           "mTargetBoneName": "C_BUFFBONE_GLB_CENTER_LOC",
           "mTargetHeightAugment": 150.0,
@@ -1965,7 +1965,7 @@
         ],
         "movementComponent": {
           "mOffsetInitialTargetHeight": 150.0,
-          "mSpeed": 1300.0,
+          "mSpeed": 1600.0,
           "mStartBoneName": "L_Weapon",
           "mTargetBoneName": "C_BUFFBONE_GLB_CENTER_LOC",
           "mTargetHeightAugment": 150.0,
@@ -2044,7 +2044,7 @@
         ],
         "movementComponent": {
           "mOffsetInitialTargetHeight": 150.0,
-          "mSpeed": 1300.0,
+          "mSpeed": 1600.0,
           "mStartBoneName": "L_Weapon",
           "mTargetHeightAugment": 150.0,
           "~class": "FixedSpeedMovement"
@@ -2572,15 +2572,15 @@
     "mScriptName": "Jade_UrgotR",
     "mSpell": {
       "Cooldown": {
-        "Default": 120.0,
+        "Default": 140.0,
         "values": [
+          140.0,
           120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0
+          100.0,
+          80.0,
+          60.0,
+          40.0,
+          20.0
         ],
         "~class": "SpellAttributeModifiable"
       },
@@ -2725,6 +2725,10 @@
                   "nameOverride": "Armor and Magic Resist",
                   "type": "DefenseIncrease",
                   "~class": "TooltipInstanceListElement"
+                },
+                {
+                  "type": "Cooldown",
+                  "~class": "TooltipInstanceListElement"
                 }
               ],
               "levelCount": 3,
@@ -2766,14 +2770,14 @@
         120.0
       ],
       "manaValues": {
-        "Default": 120.0,
+        "Default": 100.0,
         "values": [
-          120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0,
-          120.0
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
         ],
         "~class": "ResourceCostModifiable"
       },
@@ -2887,13 +2891,13 @@
         {
           "name": "ShieldAmount",
           "values": [
-            30.0,
-            80.0,
-            130.0,
+            20.0,
+            60.0,
+            100.0,
+            140.0,
             180.0,
-            230.0,
-            280.0,
-            330.0
+            220.0,
+            260.0
           ],
           "~class": "SpellDataValue"
         },
@@ -2933,6 +2937,19 @@
             1.5,
             1.5,
             1.5
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "ManaRatio",
+          "values": [
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08
           ],
           "~class": "SpellDataValue"
         }
@@ -3092,6 +3109,10 @@
               "OutputType": 2,
               "mCoefficient": 0.8,
               "~class": "StatByCoefficientCalculationPart"
+            },
+            {
+              "DataValue": "ManaRatio",
+              "~class": "AbilityResourceByNamedDataValueCalculationPart"
             }
           ],
           "~class": "GameCalculation"
