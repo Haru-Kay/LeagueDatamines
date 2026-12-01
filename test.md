@@ -1,148 +1,98 @@
 **Just a reminder that PBE changes are not final and subject to change. Some changes, such as bugfixes, may not be able to be viewed. Also, I'm human. I make mistakes from time to time. Credit u/Kay-Haru.**
 
+## Voice Chat
+
+* Default keybinding for push to talk is now set to `C`.
+  * Stat/Range View: C -> Z
+  * Chat Peek: Z -> Ctrl + Z
+
 ## Summoner's Rift
+
+### Christmas!
+
+* Summoner's Rift seems to be in Christmas mode already. Likely a mistake whoops.
 
 ### Champions
 
-**Aurora**
+**Annie**
 
-* R updated to take into account the portal spawn delay.
+* Tibbers Aura Damage: 8/12/16 -> 10/15/20
+* Tibbers Health: 1150 (+50/250/300 (Levels 1/11/16) per level) (+50% AP) -> 1275 (+75/275/350 (Levels 1/11/16) per level) (+50% AP) (+150% bonus Health)
+* Tibbers AD: 30/45/60 -> 30/60/90
 
-**Kayle**
+**Azir**
 
-* Q Cooldown: 12/11/10/9/8 seconds -> 10.0/9.5/9.0/8.5/8.0 seconds
-* R Cooldown: 160/120/80 seconds -> 140/110/80 seconds
+* Attack Range: 525 -> 550
+* W On-Hit Modifier: 50% -> 67%
 
-**Locke**
+**Bard**
 
-* Q Mark Consume Base Damage: 18/26/34/42/50 -> 15/22/29/36/43
-* W Duration: 6 seconds -> 5 seconds
+* Q Damage: 80/120/160/200/240 (+80% AP) -> 80/125/170/215/260 (+100% AP)
 
-**Rumble**
+**Ezreal**
 
-* R AP Ratio per Second: 35% -> 40%
+* W Damage: .. (+100% bonus AD) (+90% AP) -> .. (+115% bonus AD) (+100% AP)
+* R Damage: 350/550/750 (+100% bonus AD) (+110% AP) -> 350/600/850 (+110% bonus AD) (+120% AP)
+  * Note 1: Minions/Monsters damage on tooltip is incorrect. It is using different values than the ones changed here.
+  * Note 2: Arena Ezreal still uses 150% total AD and 110% AP scaling. 
 
-**Tryndamere**
+**Galio**
 
-* W no longer requires nearby champions to be visible to cast.
+* W Shield HP Ratio: 7.5/9.0/10.5/12.0/13.5 max Health -> 8/11/14/17/20% max Health
 
-**Viktor**
+**Gnar**
 
-* HP Growth: 100 -> 105
-* R AP Ratio: 50% -> 60%
+* Mini Q AD Ratio: 125% AD -> 135% AD
+* Mega Q AD Ratio: 140% AD -> 150% AD
 
-**Zaahen**
+**K'Sante**
 
-* Q Cooldown: 10/9/8/7/6 seconds -> 8.0/7.5/7.0/6.5/6.0 seconds
+* W Damage Reduction: 25% -> 25.0/27.5/30.0/32.5/35.0%
+
+**Master Yi**
+
+* Q AD Ratio: 70% AD -> 60% AD
+
+**Mel**
+
+* Q Follow Up Damage: 5/10/15/20/25 (+8% AP) -> 6/11/16/21/26 (+9% AP)
+* W Base Shield: 50/80/110/140/170 -> 50/90/130/170/210
+* W Base Damage: 35/40/45/50/55 -> 35/45/55/65/75
+
+**Vi**
+
+* E Base Damage: 10/30/50/70/90 -> 10/35/60/85/110
+
+### Items
+
+**Voltaic Cyclosword**
+
+* Current Health Damage: 9% Melee | 7% Ranged -> 8% Melee | 6% Ranged
 
 ## ARAM: Mayhem
 
 ### Augments
 
-**Armored Impact**
+**Firefox**
 
-* 50-125 (+250% bArmor) -> 25-125 (+220% bArmor)
+* Damage: 35-160 (+25% AP) (+25% bonus AD) -> 45-200 (+40% AP) (+25% bonus AD)
 
-**BEES!!!**
+**The Boom and the Bass**
 
-* Base Damage: 75-200 -> 75-140
-* Beehive Missile Speed: 1800 -> 1200
+* Damage: 50-200 (+50% bonus AD) (+30% AP) -> 50-175 (+40% bonus AD) (+25% AP)
+* Ranged Damage: 25-100 (+25% bonus AD) (+15% AP) -> 25-87.5 (+20% bonus AD) (+12.5% AP)
 
-**Brass Blast**
-
-* Cooldown: 75 seconds -> 50 seconds
-
-**Dawnbringer's Resolve**
-
-* Healing: 30% max Health -> 35% max Health
-
-**Ravenous Bind**
-
-* Heal Amount: 50-200 (+5% AP) (+10% bonus Health) -> 75-300 (+5% AP) (+12% bonus Health)
-
-**Soul Eater**
-
-* Health per Stack: 20 -> 30
-
-**Squishy Slappy Grab**
-
-* Shielding per Enemy: 50-200 (+50% bonus Armor) (+50% bonus MR) -> 100-300 (+70% bonus Armor) (+70% bonus MR)
-
-**Stay Resolute**
-
-* Bonus Resists per Stack: 1/2/3 (Levels 1/7/11) -> 2/3 (Levels 1/11)
-
-**Take 'em Down Down Down**
-
-* Stack Consume Proc Damage: 15% missing Health -> 17% missing Health
-* Additionally no longer scales with bonus AS or Haste.
-
-**Weapon of Destiny**
-
-* Stats per Takedown:
-  * Lethality: 3.5/2.3 -> 2/1.3
-  * Flat MPen: 2.5/1.7 -> 1.5/1
-  * Armor Pen: 2.5/1.7% -> 1.5/1%
-  * Magic Pen: 1.5/1% -> 0.9/0.6%
-* Note: Stats per Takedown are written using all existing ARAM items' valid upgrade stats of 2/3 stat lines. 
-* Gold per Stat values:
-  * Lethality: 28.57 -> 50
-  * Flat MPen: 40 -> 66.67
-  * Armor Pen: 40 -> 66.67
-  * Magic Pen: 66.67 -> 111.11
-
-**Disabled Augments**
-
-* The following augments have now been completely removed:
-  * Perseverance, Quantum Computing, Adamant, Snowball Upgrade, Vampirism, Devil on Your Shoulder, Void Dash, Support Main, Double Strike
-
-## League Classic
+## Arena
 
 ### Champions
 
-**Amumu**
+**Vayne**
 
-* P MR Shred: 15/25/35 -> 15/20/25
-* Q Base Damage: 80/140/200/260/320 -> 80/130/180/230/280
-* R Cooldown: 150/130/110 seconds -> 170/145/120 seconds
+* W Max Health True Damage: 5% -> 300/350/400/450/500% 
+  * Aellectris is already working on fixing it, oops.
 
-**Evelynn**
+### Items
 
-* Q Base Damage: 40/55/70/85/100 -> 20/40/60/80/100
+**Void Immolation**
 
-**Ezreal**
-
-* W AP Ratio: 60% -> 80%
-* W Heal: 50% Damage -> 70% Damage
-* E AP Ratio: 75% -> 80%
-
-**Fiddlesticks**
-
-* E Base Damage: 65/85/105/125/145 -> 50/75/100/125/150
-
-**Gangplank**
-
-* HP Growth: 81 -> 89
-* Base HP5: 5 -> 7
-* P Max Stacks: 3 -> 4
-* Q Mana Cost: 50/55/60/65/70 -> 40/45/50/55/60
-* R Cooldown: 120/115/110 seconds -> 120/110/100 seconds
-
-**Janna**
-
-* P Move Speed: 3% -> 2%
-
-**Mordekaiser**
-
-* Basic Attacks re-timed.
-  * Bunch of internal values changed but essentially attacks come out faster from start of animation and scale properly with AS.
-
-**Nami**
-
-* Q Damage: 75/130/185/240/295 (+65% AP) -> 90/145/200/255/310 (+100% AP)
-* W Bounce AP Ratio: 30% -> 15%
-
-**Rammus**
-
-* AD Growth: 3.5 -> 2.75
-* Base Armor: 28.8 -> 25
+* Immolate Radius: 400 -> 375
