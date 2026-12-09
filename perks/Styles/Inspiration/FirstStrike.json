@@ -65,40 +65,28 @@
     "Gold Gained: @eogvar2@"
   ],
   "mIconTextureName": "assets/perks/styles/inspiration/firststrike/firststrike.tex",
-  "mLongDescLocalizationKey": "Attacks or abilities against an enemy champion within @GraceWindow@s of entering champion combat grant @GoldProcBonus@ gold and <b>First Strike</b> for @Duration@ seconds, causing you to deal <truedamage>@DamageAmp*100@%</truedamage> extra <truedamage> damage</truedamage> against champions, and granting <gold>@GoldPercentBonus*100@% (@GoldPercentBonusRanged*100@% for ranged champions)</gold> of bonus damage dealt as <gold>gold</gold>.<br><br>Cooldown: <scaleLevel>@TooltipOnlyCooldownStartAmount@ - @TooltipOnlyCooldownEndAmount@</scaleLevel>s",
-  "mMajorChangePatchVersion": "11.23",
+  "mLongDescLocalizationKey": "Attacks or abilities against an enemy champion within @GraceWindow@s of entering champion combat grant @GoldProcBonus@ gold and <b>First Strike</b> for @Duration@ seconds, causing you to deal <truedamage>@DamageAmp*100@%</truedamage> extra <truedamage> damage</truedamage> against champions, and granting <gold>[@GoldPercentBonusMelee*100@% Melee || @GoldPercentBonusRangedTT@% Ranged]</gold> of bonus damage dealt as <gold>gold</gold>.<br><br>Cooldown: <scaleLevel>@TooltipOnlyCooldownStartAmount@ - @TooltipOnlyCooldownEndAmount@</scaleLevel>s",
+  "mMajorChangePatchVersion": "17.01",
   "mPerkId": 8369,
   "mPerkName": "FirstStrike",
   "mScript": {
     "mSpellScriptData": {
       "mCalculations": {
-        "0x06387172": {
-          "mFormulaParts": [
-            {
-              "mNumber": 2.0,
-              "~class": "NumberCalculationPart"
-            }
-          ],
-          "~class": "GameCalculation"
-        },
-        "0x792cf56b": {
-          "mFormulaParts": [
-            {
-              "mNumber": 1.0,
-              "~class": "NumberCalculationPart"
-            }
-          ],
-          "~class": "GameCalculation"
-        },
-        "ChampRange": {
-          "mConditionalCalculationRequirements": {
-            "~class": "IsRangedCastRequirement"
-          },
-          "mConditionalGameCalculation": "RangedIntegerIndicatorTT",
-          "mDefaultGameCalculation": "MeleeIntegerIndicatorTT",
+        "0x5e0ee200": {
+          "mDisplayAsPercent": true,
           "mExpandedTooltipCalculationDisplay": 5,
+          "mFormulaParts": [
+            {
+              "mDataValue": "0x8687fad9",
+              "~class": "NamedDataValueCalculationPart"
+            }
+          ],
+          "mRangedMultiplier": {
+            "mNumber": 0.667,
+            "~class": "NumberCalculationPart"
+          },
           "mSimpleTooltipCalculationDisplay": 5,
-          "~class": "GameCalculationConditional"
+          "~class": "RangedModifiableGameCalculation"
         },
         "Cooldown": {
           "mFormulaParts": [
@@ -117,36 +105,15 @@
             }
           ],
           "~class": "GameCalculation"
-        },
-        "MeleeItemCalcValue": {
-          "mDisplayAsPercent": true,
-          "mExpandedTooltipCalculationDisplay": 6,
-          "mFormulaParts": [
-            {
-              "mDataValue": "0xb50bc5ec",
-              "~class": "NamedDataValueCalculationPart"
-            }
-          ],
-          "mSimpleTooltipCalculationDisplay": 6,
-          "~class": "GameCalculation"
-        },
-        "RangedItemCalcValue": {
-          "mModifiedGameCalculation": "MeleeItemCalcValue",
-          "mMultiplier": {
-            "mDataValue": "0x7563bf99",
-            "~class": "NamedDataValueCalculationPart"
-          },
-          "~class": "GameCalculationModified"
         }
       },
       "mEffectAmount": {
-        "0x7563bf99": 0.7,
-        "0xb50bc5ec": 0.5,
-        "DamageAmp": 0.07,
+        "0x8687fad9": 0.3,
+        "0xfc29e530": 20.0,
+        "DamageAmp": 0.09,
         "Duration": 3.0,
-        "GoldPercentBonus": 0.5,
-        "GoldPercentBonusRanged": 0.35,
-        "GoldProcBonus": 10.0,
+        "GoldPercentBonusRanged": 0.2,
+        "GoldProcBonus": 5.0,
         "GraceWindow": 0.25,
         "MissileNoiseNumberLimiter": 3.0,
         "MissileNoiseRangeLimiter": 1500.0,
@@ -158,9 +125,9 @@
       "mEffectAmountGameMode": {
         "ARAM": {
           "mEffectAmountPerMode": {
-            "0xb50bc5ec": 0.6,
-            "GoldPercentBonus": 0.6,
-            "GoldPercentBonusRanged": 0.45,
+            "0x6705eddd": 0.75,
+            "0x8687fad9": 0.6,
+            "0xfc29e530": 0.45,
             "GoldProcBonus": 15.0
           },
           "~class": "PerkEffectAmountPerMode"
@@ -178,7 +145,7 @@
     "~class": "PerkScript"
   },
   "mShortDescLocalizationKey": "When you initiate champion combat, deal @DamageAmp*100@% extra damage for @Duration@ seconds and gain gold based on damage dealt.",
-  "mTooltipNameLocalizationKey": "Attacks or abilities against an enemy champion within @GraceWindow.2@s of entering champion combat grant @GoldProcBonus@ gold and <b>First Strike</b> for @Duration@ seconds, causing you to deal <truedamage>@DamageAmp*100@%</truedamage> extra <truedamage>damage</truedamage> against champions, and granting <gold>{{ Item_Range_Mod_@ChampRange@ }}</gold> of that damage dealt as <gold>gold</gold>.<br><br>Cooldown: <scaleLevel>@Cooldown@</scaleLevel>s<br><hr><br>Damage Dealt: @f1@<br>Gold Gained: @f2@",
+  "mTooltipNameLocalizationKey": "Attacks or abilities against an enemy champion within @GraceWindow.2@s of entering champion combat grant @GoldProcBonus@ gold and <b>First Strike</b> for @Duration@ seconds, causing you to deal <truedamage>@DamageAmp*100@%</truedamage> extra <truedamage>damage</truedamage> against champions, and granting <gold>@GoldPercent@</gold> of that damage dealt as <gold>gold</gold>.<br><br>Cooldown: <scaleLevel>@Cooldown@</scaleLevel>s<br><hr><br>Damage Dealt: @f1@<br>Gold Gained: @f2@",
   "mVFXResourceResolver": {
     "resourceMap": {
       "0x03659ab7": "Perks/Styles/Inspiration/FirstStrike/Particles/Perks_FirstStrike_Mis",

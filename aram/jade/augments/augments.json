@@ -5145,8 +5145,8 @@
     "apiName": "TitansPulse",
     "name": "Stay Resolute",
     "rarity": "Silver",
-    "desc": "When <font color='#F0C200'>@SpellName@</font> damages enemy champions, gain @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.",
-    "tooltip": "Damaging enemy champions with <font color='#F0C200'>@SpellName@</font> grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>",
+    "desc": "When <font color='#F0C200'>@SpellName@</font> damages enemy champions, permanently gain @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.",
+    "tooltip": "Damaging enemy champions with <font color='#F0C200'>@SpellName@</font> permanently grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>",
     "dataValues": {
       "AdditionalARMR": 20.0,
       "SpellIDCD": 5.0
@@ -5347,6 +5347,37 @@
           }
         ],
         "~class": "GameCalculation"
+      }
+    },
+    "add": {
+      "Augment_AloneTime_ScatterBomb": {
+        "dataValues": {
+          "MarkDuration": 3.0,
+          "CDRefundPerc": 0.25
+        },
+        "calcs": {
+          "Damage": {
+            "mFormulaParts": [
+              {
+                "mEndValue": 275.0,
+                "mStartValue": 100.0,
+                "~class": "ByCharLevelInterpolationCalculationPart"
+              },
+              {
+                "OutputType": 2,
+                "mCoefficient": 0.4,
+                "mStat": 2,
+                "mStatFormula": 2,
+                "~class": "StatByCoefficientCalculationPart"
+              },
+              {
+                "mCoefficient": 0.2,
+                "~class": "StatByCoefficientCalculationPart"
+              }
+            ],
+            "~class": "GameCalculation"
+          }
+        }
       }
     },
     "icons": [

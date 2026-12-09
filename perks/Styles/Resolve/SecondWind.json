@@ -6,15 +6,33 @@
     "Total Healing: @eogvar1@"
   ],
   "mIconTextureName": "assets/perks/styles/resolve/secondwind/secondwind.tex",
-  "mLongDescLocalizationKey": "After taking damage from an enemy champion, heal for @RegenPercentMax.0*100@% of your missing health over @RegenSeconds@s.",
+  "mLongDescLocalizationKey": "After taking damage from an enemy champion, heal for up to [@RegenFlatMaxMelee@ Melee || @RegenFlatMaxRangedTT@ Ranged] (based on your missing health) +@RegenPercent.1@% of your missing health over @RegenSeconds@s.",
+  "mMajorChangePatchVersion": "17.01",
   "mPerkId": 8444,
   "mPerkName": "SecondWind",
   "mScript": {
     "mSpellScriptData": {
+      "mCalculations": {
+        "0x211bfdd1": {
+          "mFormulaParts": [
+            {
+              "mDataValue": "0xe4388ed7",
+              "~class": "NamedDataValueCalculationPart"
+            }
+          ],
+          "mRangedMultiplier": {
+            "mNumber": 0.666,
+            "~class": "NumberCalculationPart"
+          },
+          "~class": "RangedModifiableGameCalculation"
+        }
+      },
       "mEffectAmount": {
-        "RegenFlat": 0.0,
-        "RegenPercentMax": 0.04,
-        "RegenSeconds": 10.0
+        "0x1331027f": 0.0,
+        "0xbc9535ce": 10.0,
+        "0xe4388ed7": 15.0,
+        "RegenPercent": 2.5,
+        "RegenSeconds": 8.0
       },
       "~class": "PerkScriptData"
     },
@@ -22,6 +40,6 @@
     "~class": "PerkScript"
   },
   "mShortDescLocalizationKey": "After taking damage from an enemy champion heal back some missing health over time. ",
-  "mTooltipNameLocalizationKey": "After taking damage from an enemy champion, heal for @RegenPercentMax.0*100@% of your missing health over @RegenSeconds@s.<br><hr><br><scaleAD>Total healing: @f1@</scaleAD>",
+  "mTooltipNameLocalizationKey": "After taking damage from an enemy champion, heal for up to @RegenFlatMax@ (based on your missing health) +@RegenPercent.1@% of your missing health over @RegenSeconds@s.<br><hr><br><scaleAD>Total healing: @f1@</scaleAD>",
   "~class": "Perk"
 }

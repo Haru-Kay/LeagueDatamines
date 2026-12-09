@@ -662,6 +662,112 @@
         ],
         "~class": "SpellAttributeModifiable"
       },
+      "DataValues": [
+        {
+          "name": "ChargeMSDebuff",
+          "values": [
+            0.55,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.75
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "ASDuration",
+          "values": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "ChargeDurationSeconds",
+          "values": [
+            1.2,
+            1.2,
+            1.2,
+            1.2,
+            1.2,
+            1.2,
+            1.2
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "CDRefundPerAuto",
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "AttackSpeedBonus",
+          "values": [
+            0.4,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "EvolutionAttackSpeedThreshold",
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "StealthDuration",
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "MinimumChargeDuration",
+          "values": [
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6
+          ],
+          "~class": "SpellDataValue"
+        }
+      ],
       "canCastOrQueueWhileCasting": true,
       "castConeDistance": 100.0,
       "castFrame": 7.5,
@@ -727,16 +833,14 @@
                   "Style": 1,
                   "multiplier": 100.0,
                   "nameOverride": "Move Speed",
-                  "type": "Effect%dAmount",
-                  "typeIndex": 1,
+                  "type": "ChargeMSDebuff",
                   "~class": "TooltipInstanceListElement"
                 },
                 {
                   "Style": 1,
                   "multiplier": 100.0,
                   "nameOverride": "Attack Speed",
-                  "type": "Effect%dAmount",
-                  "typeIndex": 5,
+                  "type": "AttackSpeedBonus",
                   "~class": "TooltipInstanceListElement"
                 }
               ],
@@ -747,7 +851,7 @@
           "mLocKeys": {
             "keyName": "Supercharge",
             "keySummary": "Kai'Sa briefly increases her Move Speed, then increases her Attack Speed.<br><br>Living Weapon: Supercharge is upgraded to briefly grant Invisibility.",
-            "keyTooltip": "Kai'Sa supercharges her void energy, gaining <speed>@TotalMoveSpeed@ Move Speed</speed> and becoming Ghosted while charging, then gaining <attackSpeed>@Effect5Amount*100@% Attack Speed</attackSpeed> for @Effect2Amount@ seconds.<br><br>Attacks reduce this Ability's Cooldown by @Effect4Amount@ seconds.<br><br><keywordMajor>Evolved</keywordMajor>: Kai'Sa also becomes <keywordStealth>Invisible</keywordStealth> for @Effect7Amount@ seconds.<br>Current: <attackSpeed>@f10.1@%/@Effect6Amount@% Bonus Attack Speed</attackSpeed>",
+            "keyTooltip": "Kai'Sa supercharges her void energy, gaining <speed>@TotalMoveSpeed@ Move Speed</speed> and becoming Ghosted while charging, then gaining <attackSpeed>@AttackSpeedBonus*100@% Attack Speed</attackSpeed> for @ASDuration@ seconds.<br><br>Attacks reduce this Ability's Cooldown by @CDRefundPerAuto@ seconds.<br><br><keywordMajor>Evolved</keywordMajor>: Kai'Sa also becomes <keywordStealth>Invisible</keywordStealth> for @StealthDuration@ seconds.<br>Current: <attackSpeed>@f10.1@%/@EvolutionAttackSpeedThreshold@% Bonus Attack Speed</attackSpeed>",
             "keyTooltipExtendedBelowLine": "<rules>Ghosted units can pass through other units.<br><keywordStealth>Invisible</keywordStealth> units cannot be revealed except by turrets or <font color='#ee91d7'>True Sight</font color>.<br>The charge time scales down with <attackSpeed>Attack Speed</attackSpeed> (Current: @TotalCastTime@)</rules>"
           },
           "mObjectName": "KaisaE",
@@ -894,8 +998,8 @@
               "mFloor": 0.6,
               "mSubparts": [
                 {
-                  "mEffectIndex": 3,
-                  "~class": "EffectValueCalculationPart"
+                  "mDataValue": "ChargeDurationSeconds",
+                  "~class": "NamedDataValueCalculationPart"
                 },
                 {
                   "mCoefficient": -0.4,
@@ -932,8 +1036,8 @@
             }
           ],
           "mMultiplier": {
-            "mEffectIndex": 1,
-            "~class": "EffectValueCalculationPart"
+            "mDataValue": "ChargeMSDebuff",
+            "~class": "NamedDataValueCalculationPart"
           },
           "tooltipOnly": true,
           "~class": "GameCalculation"
@@ -2675,8 +2779,8 @@
           "mLocKeys": {
             "keyName": "Second Skin",
             "keySummary": "Kai'Sa's basic attacks stack Plasma, dealing increasing bonus magic damage. Allies' immobilizing effects help stack Plasma. Additionally, Kai'Sa's item purchases upgrade her basic spells to have more powerful properties.",
-            "keyTooltip": "Kai'Sa's Attacks stack <keywordMajor>Plasma</keywordMajor> for @PDuration@ seconds and deal an additional <magicDamage>@PBaseDamage@ plus @PCurrentPerStackDamage@ per stack magic damage</magicDamage>. Attacking an enemy with @PMaxStacks@ stacks consumes the <keywordMajor>Plasma</keywordMajor>, dealing <magicDamage>@PExecutePercentage@ missing Health magic damage</magicDamage>. Nearby allies apply @PAllyStacks@ stack to champions they <status>Immobilize</status>.<br><br>Kai'Sa's suit evolves her basic Abilities based on her stats.<br><spellName>Icathian Rain</spellName>: <physicalDamage>@f1.1@/@spell.KaisaQ:Effect6Amount@ Bonus Attack Damage</physicalDamage><br><spellName>Void Seeker</spellName>: <scaleAP>@f2.1@/@spell.KaisaW:Effect2Amount@ Ability Power</scaleAP><br><spellName>Supercharge</spellName>: <attackSpeed>@f3.1@%/@spell.KaisaE:Effect6Amount@% Bonus Attack Speed</attackSpeed>",
-            "keyTooltipExtended": "Kai'Sa's Attacks stack <keywordMajor>Plasma</keywordMajor> for @PDuration@ seconds and deal an additional <magicDamage>@PBaseDamage@ plus @PCurrentPerStackDamage@ per stack magic damage</magicDamage>. Attacking an enemy with @PMaxStacks@ stacks consumes the <keywordMajor>Plasma</keywordMajor>, dealing <magicDamage>@PExecutePercentage@ missing Health magic damage</magicDamage>. Nearby allies apply @PAllyStacks@ stack to champions they <status>Immobilize</status>.<br><br>Kai'Sa's suit evolves her basic Abilities based on her stats.<br><spellName>Icathian Rain</spellName>: <physicalDamage>@f1.1@/@spell.KaisaQ:Effect6Amount@ Bonus Attack Damage</physicalDamage><br><spellName>Void Seeker</spellName>: <scaleAP>@f2.1@/@spell.KaisaW:Effect2Amount@ Ability Power</scaleAP><br><spellName>Supercharge</spellName>: <attackSpeed>@f3.1@%/@spell.KaisaE:Effect6Amount@% Bonus Attack Speed</attackSpeed><br><br><rules>Consuming <keywordMajor>Plasma</keywordMajor> deals a maximum of <magicDamage>@PDamageCap@ magic damage</magicDamage> to monsters.<br><physicalDamage>Attack Damage</physicalDamage> and <attackSpeed>Attack Speed</attackSpeed> gained from leveling up progresses the <keywordMajor>Evolution</keywordMajor> of <spellName>Icathian Rain</spellName> and <spellName>Supercharge</spellName>, respectively.</rules>"
+            "keyTooltip": "Kai'Sa's Attacks stack <keywordMajor>Plasma</keywordMajor> for @PDuration@ seconds and deal an additional <magicDamage>@PBaseDamage@ plus @PCurrentPerStackDamage@ per stack magic damage</magicDamage>. Attacking an enemy with @PMaxStacks@ stacks consumes the <keywordMajor>Plasma</keywordMajor>, dealing <magicDamage>@PExecutePercentage@ missing Health magic damage</magicDamage>. Nearby allies apply @PAllyStacks@ stack to champions they <status>Immobilize</status>.<br><br>Kai'Sa's suit evolves her basic Abilities based on her stats.<br><spellName>Icathian Rain</spellName>: <physicalDamage>@f1.1@/@spell.KaisaQ:ADThreshold@ Bonus Attack Damage</physicalDamage><br><spellName>Void Seeker</spellName>: <scaleAP>@f2.1@/@spell.KaisaW:APThreshold@ Ability Power</scaleAP><br><spellName>Supercharge</spellName>: <attackSpeed>@f3.1@%/@spell.KaisaE:EvolutionAttackSpeedThreshold@% Bonus Attack Speed</attackSpeed>",
+            "keyTooltipExtended": "Kai'Sa's Attacks stack <keywordMajor>Plasma</keywordMajor> for @PDuration@ seconds and deal an additional <magicDamage>@PBaseDamage@ plus @PCurrentPerStackDamage@ per stack magic damage</magicDamage>. Attacking an enemy with @PMaxStacks@ stacks consumes the <keywordMajor>Plasma</keywordMajor>, dealing <magicDamage>@PExecutePercentage@ missing Health magic damage</magicDamage>. Nearby allies apply @PAllyStacks@ stack to champions they <status>Immobilize</status>.<br><br>Kai'Sa's suit evolves her basic Abilities based on her stats.<br><spellName>Icathian Rain</spellName>: <physicalDamage>@f1.1@/@spell.KaisaQ:ADThreshold@ Bonus Attack Damage</physicalDamage><br><spellName>Void Seeker</spellName>: <scaleAP>@f2.1@/@spell.KaisaW:APThreshold@ Ability Power</scaleAP><br><spellName>Supercharge</spellName>: <attackSpeed>@f3.1@%/@spell.KaisaE:EvolutionAttackSpeedThreshold@% Bonus Attack Speed</attackSpeed><br><br><rules>Consuming <keywordMajor>Plasma</keywordMajor> deals a maximum of <magicDamage>@PDamageCap@ magic damage</magicDamage> to monsters.<br><physicalDamage>Attack Damage</physicalDamage> and <attackSpeed>Attack Speed</attackSpeed> gained from leveling up progresses the <keywordMajor>Evolution</keywordMajor> of <spellName>Icathian Rain</spellName> and <spellName>Supercharge</spellName>, respectively.</rules>"
           },
           "mObjectName": "KaisaPassive",
           "~class": "TooltipInstanceSpell"
@@ -2918,6 +3022,58 @@
             0.35
           ],
           "~class": "SpellDataValue"
+        },
+        {
+          "name": "QTotalMissiles2",
+          "values": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "ADThreshold",
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "QTotalMissiles7",
+          "values": [
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "BaseDamage1",
+          "values": [
+            35.0,
+            35.0,
+            40.0,
+            65.0,
+            80.0,
+            95.0,
+            110.0
+          ],
+          "~class": "SpellDataValue"
         }
       ],
       "DataValuesModeOverride": {
@@ -3062,8 +3218,8 @@
           "mLocKeys": {
             "keyName": "Icathian Rain",
             "keySummary": "Kai'Sa shoots a swarm of missiles that seek out nearby targets.<br><br>Living Weapon: Icathian Rain is upgraded to shoot more missiles.",
-            "keyTooltip": "Kai'Sa launches @Effect2Amount@ missiles that split among nearby enemies, each dealing <physicalDamage>@TotalIndividualMissileDamage@ physical damage</physicalDamage>, up to a maximum of @MaxDamageDisplay@. Additional missile hits on champions or monsters deal @ExtraHitReduction*100@% damage.<br><br><keywordMajor>Evolved</keywordMajor>: Kai'Sa instead fires @Effect7Amount@ missiles.<br>Current: <physicalDamage>@f11.1@/@Effect6Amount@ Bonus Attack Damage</physicalDamage>",
-            "keyTooltipExtendedBelowLine": "<rules>Minions below <scaleHealth>@Effect5Amount*100@% Health</scaleHealth> take @Effect4Amount*100@% damage.</rules>"
+            "keyTooltip": "Kai'Sa launches @QTotalMissiles2@ missiles that split among nearby enemies, each dealing <physicalDamage>@TotalIndividualMissileDamage@ physical damage</physicalDamage>, up to a maximum of @MaxDamageDisplay@. Additional missile hits on champions or monsters deal @ExtraHitReduction*100@% damage.<br><br><keywordMajor>Evolved</keywordMajor>: Kai'Sa instead fires @QTotalMissiles7@ missiles.<br>Current: <physicalDamage>@f11.1@/@ADThreshold@ Bonus Attack Damage</physicalDamage>",
+            "keyTooltipExtendedBelowLine": "<rules>Minions below <scaleHealth>@MinionHPThreshold*100@% Health</scaleHealth> take @MinionDamageMultiplier*100@% damage.</rules>"
           },
           "mObjectName": "KaisaQ",
           "~class": "TooltipInstanceSpell"
@@ -6089,6 +6245,73 @@
         ],
         "~class": "SpellAttributeModifiable"
       },
+      "DataValues": [
+        {
+          "name": "APThreshold",
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "CDRefund",
+          "values": [
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0,
+            75.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "PassiveStacksToApply4",
+          "values": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "PassiveStacksToApply5",
+          "values": [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "BaseDamage",
+          "values": [
+            30.0,
+            30.0,
+            55.0,
+            80.0,
+            105.0,
+            130.0,
+            130.0
+          ],
+          "~class": "SpellDataValue"
+        }
+      ],
       "alwaysSnapFacing": true,
       "bHaveHitBone": true,
       "castConeDistance": 100.0,
@@ -6185,8 +6408,7 @@
                 },
                 {
                   "nameOverride": "Damage",
-                  "type": "Effect%dAmount",
-                  "typeIndex": 1,
+                  "type": "BaseDamage",
                   "~class": "TooltipInstanceListElement"
                 },
                 {
@@ -6202,7 +6424,7 @@
           "mLocKeys": {
             "keyName": "Void Seeker",
             "keySummary": "Kai'Sa shoots a long range missile, marking enemies with her passive.<br><br>Living Weapon: Void Seeker is upgraded to apply more passive marks and reduce cooldown on champion hit.",
-            "keyTooltip": "Kai'Sa fires a void blast that deals <magicDamage>@TotalDamage@ magic damage</magicDamage>, applies @Effect4Amount@ stacks of <keywordMajor>Plasma</keywordMajor>, and grants <keywordStealth>True Sight</keywordStealth> of the first enemy hit for @spell.KaisaPassive:PDuration@ seconds.<br><br><keywordMajor>Evolved</keywordMajor>: Kai'Sa instead applies @Effect5Amount@ stacks of <keywordMajor>Plasma</keywordMajor> and hitting a champion reduces the Cooldown by @Effect3Amount@%.<br>Current: <scaleAP>@f2.1@/@Effect2Amount@ Ability Power</scaleAP>",
+            "keyTooltip": "Kai'Sa fires a void blast that deals <magicDamage>@TotalDamage@ magic damage</magicDamage>, applies @PassiveStacksToApply4@ stacks of <keywordMajor>Plasma</keywordMajor>, and grants <keywordStealth>True Sight</keywordStealth> of the first enemy hit for @spell.KaisaPassive:PDuration@ seconds.<br><br><keywordMajor>Evolved</keywordMajor>: Kai'Sa instead applies @PassiveStacksToApply5@ stacks of <keywordMajor>Plasma</keywordMajor> and hitting a champion reduces the Cooldown by @CDRefund@%.<br>Current: <scaleAP>@f2.1@/@APThreshold@ Ability Power</scaleAP>",
             "keyTooltipExtendedBelowLine": "<rules><keywordMajor>Plasma</keywordMajor> applied by this Ability deals the damage from <spellName>Second Skin</spellName>.</rules>"
           },
           "mObjectName": "KaisaW",
@@ -6351,8 +6573,8 @@
         "TotalDamage": {
           "mFormulaParts": [
             {
-              "mEffectIndex": 1,
-              "~class": "EffectValueCalculationPart"
+              "mDataValue": "BaseDamage",
+              "~class": "NamedDataValueCalculationPart"
             },
             {
               "mCoefficient": 1.3,
