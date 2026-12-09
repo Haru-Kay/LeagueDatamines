@@ -1355,6 +1355,19 @@
           "~class": "SpellDataValue"
         },
         {
+          "name": "WAoEAPRatio",
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
           "name": "STBaseDamage",
           "values": [
             10.0,
@@ -1368,15 +1381,15 @@
           "~class": "SpellDataValue"
         },
         {
-          "name": "MinionFearDuration",
+          "name": "WSingleTargetAPRatio",
           "values": [
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            2.0
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15
           ],
           "~class": "SpellDataValue"
         },
@@ -1394,19 +1407,6 @@
           "~class": "SpellDataValue"
         },
         {
-          "name": "MaxTraps",
-          "values": [
-            25000.0,
-            25000.0,
-            25000.0,
-            25000.0,
-            25000.0,
-            25000.0,
-            25000.0
-          ],
-          "~class": "SpellDataValue"
-        },
-        {
           "name": "FearDuration",
           "values": [
             0.25,
@@ -1420,28 +1420,15 @@
           "~class": "SpellDataValue"
         },
         {
-          "name": "WAoEAPRatio",
+          "name": "MinionFearDuration",
           "values": [
-            0.12,
-            0.12,
-            0.12,
-            0.12,
-            0.12,
-            0.12,
-            0.12
-          ],
-          "~class": "SpellDataValue"
-        },
-        {
-          "name": "WSingleTargetAPRatio",
-          "values": [
-            0.18,
-            0.18,
-            0.18,
-            0.18,
-            0.18,
-            0.18,
-            0.18
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
           ],
           "~class": "SpellDataValue"
         },
@@ -1468,6 +1455,19 @@
             2.0,
             2.0,
             2.0
+          ],
+          "~class": "SpellDataValue"
+        },
+        {
+          "name": "MaxTraps",
+          "values": [
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0,
+            25000.0
           ],
           "~class": "SpellDataValue"
         }
@@ -1624,19 +1624,24 @@
               "Elements": [
                 {
                   "nameOverride": "Damage",
+                  "type": "AoEBaseDamage",
+                  "~class": "TooltipInstanceListElement"
+                },
+                {
+                  "nameOverride": "Damage",
                   "type": "STBaseDamage",
                   "typeIndex": 1,
+                  "~class": "TooltipInstanceListElement"
+                },
+                {
+                  "nameOverride": "Bonus Monster Damage",
+                  "type": "MonsterBonusDamage",
                   "~class": "TooltipInstanceListElement"
                 },
                 {
                   "nameOverride": "Fear Duration",
                   "type": "FearDuration",
                   "typeIndex": 3,
-                  "~class": "TooltipInstanceListElement"
-                },
-                {
-                  "nameOverride": "Bonus Monster Damage",
-                  "type": "MonsterBonusDamage",
                   "~class": "TooltipInstanceListElement"
                 },
                 {
@@ -1658,85 +1663,7 @@
         },
         "~class": "SpellDataResourceClient"
       },
-      "mCoefficient": 0.2,
       "mCoefficient2": 0.1,
-      "mEffectAmount": [
-        {
-          "value": [
-            20.0,
-            35.0,
-            50.0,
-            65.0,
-            80.0,
-            95.0,
-            110.0
-          ],
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "value": [
-            100.0,
-            200.0,
-            300.0,
-            400.0,
-            500.0,
-            600.0,
-            700.0
-          ],
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "value": [
-            0.25,
-            0.5,
-            0.75,
-            1.0,
-            1.25,
-            1.5,
-            1.75
-          ],
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "value": [
-            40.0,
-            40.0,
-            40.0,
-            40.0,
-            40.0,
-            40.0,
-            40.0
-          ],
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "value": [
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            2.0,
-            2.0
-          ],
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "~class": "SpellEffectAmount"
-        },
-        {
-          "~class": "SpellEffectAmount"
-        }
-      ],
       "mImgIconName": [
         "assets/characters/shaco/hud/icons2d/jester_deathward.dds"
       ],
@@ -2627,9 +2554,15 @@
         "ShivDamage": {
           "mFormulaParts": [
             {
-              "mEndValue": 50.0,
+              "mEndValue": 30.0,
               "mStartValue": 15.0,
               "~class": "ByCharLevelInterpolationCalculationPart"
+            },
+            {
+              "mCoefficient": 0.1,
+              "mStat": 2,
+              "mStatFormula": 2,
+              "~class": "StatByCoefficientCalculationPart"
             },
             {
               "mCoefficient": 0.1,

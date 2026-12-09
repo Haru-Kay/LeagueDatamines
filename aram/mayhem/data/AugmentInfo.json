@@ -426,6 +426,9 @@
     "~class": "AugmentData"
   },
   "Maps/ModeSpecificData/Augments/ARAM_Goliath": {
+    "AdditionalSpells": [
+      "0xe9017b67"
+    ],
     "AugmentDisplayTags": [
       3,
       1
@@ -1534,6 +1537,7 @@
     "~class": "AugmentData"
   },
   "Maps/ModeSpecificData/Augments/ARAM_ADAPt": {
+    "0xbdb2465b": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@f2@ = (<scaleBonus>@APAmpCalcTooltip@</scaleBonus>) Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
     "AugmentDisplayTags": [
       2
     ],
@@ -2917,23 +2921,23 @@
     "rarity": 2,
     "~class": "AugmentData"
   },
-  "Maps/ModeSpecificData/Augments/Ability_SelfAOE_DoubleCast": {
+  "Maps/ModeSpecificData/Augments/EchoCast": {
     "AdditionalSpells": [
-      "Maps/ModeSpecificData/Augments/Ability_SelfAOE_DoubleCast/Augment_Ability_SelfAOE_DoubelCast_CloneMissile"
+      "0xad95cc8f"
     ],
     "AugmentDisplayTags": [
       1
     ],
     "AugmentLargeIconPath": "assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.tex",
-    "AugmentNameId": "Ability_SelfAOE_DoubleCast",
+    "AugmentNameId": "EchoCast",
     "AugmentPlatformId": 2062,
     "AugmentSmallIconPath": "assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.tex",
     "AugmentTooltipTra": "Casting your <font color='#F0C200'>@SpellName@</font> sends a clone of the ability toward your mouse position and recasts it after @DelayTime@ seconds.",
     "DescriptionTra": "Casting your <font color='#F0C200'>@SpellName@</font> sends a clone toward your mouse position and recasts it.",
     "IsAbilityAugment": true,
     "NameTra": "Echo Cast",
-    "ResourceResolver": "Maps/ModeSpecificData/Augments/Ability_SelfAOE_DoubleCast/Resources",
-    "RootSpell": "Maps/ModeSpecificData/Augments/Ability_SelfAOE_DoubleCast/Augment_Ability_SelfAOE_DoubelCast",
+    "ResourceResolver": "0x5ead32e2",
+    "RootSpell": "Maps/ModeSpecificData/Augments/EchoCast/Augment_EchoCast",
     "rarity": 2,
     "~class": "AugmentData"
   },
@@ -3590,6 +3594,24 @@
     "rarity": 1,
     "~class": "AugmentData"
   },
+  "Maps/ModeSpecificData/Augments/SurgeField": {
+    "AdditionalSpells": [
+      "Maps/ModeSpecificData/Augments/SurgeField/Augment_SurgeField",
+      "Maps/ModeSpecificData/Augments/SurgeField/Augment_SurgeField_Missile",
+      "Maps/ModeSpecificData/Augments/SurgeField/Augment_SurgeField_Cooldown"
+    ],
+    "AugmentLargeIconPath": "assets/ux/kiwi/augments/icons/surgefield_large.tex",
+    "AugmentNameId": "SurgeField",
+    "AugmentPlatformId": 2134,
+    "AugmentSmallIconPath": "assets/ux/kiwi/augments/icons/surgefield_small.tex",
+    "AugmentTooltipTra": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> for @Buff_Duration@ seconds. While inside, gain <speed>@ZoneMovementSpeed@ Movement Speed</speed> and <scaleAbilityHaste>@ZoneAbilityHaste@ Basic Ability Haste</scaleAbilityHaste>, and fire missiles that deal <magicDamage>@MissileDamagePercent@ of damage dealt</magicDamage> to enemies.<br><br><rules>Cooldown starts when the Zone expires.</rules><br><br>Missile Damage: @f1@",
+    "DescriptionTra": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> that grants you <speed>Movement Speed</speed> and <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>. While you're inside, it fires missiles that deal <magicDamage>@MissileDamagePercent@ of your damage</magicDamage>.",
+    "NameTra": "Surge Field",
+    "ResourceResolver": "Maps/ModeSpecificData/Augments/SurgeField/Resources",
+    "RootSpell": "Maps/ModeSpecificData/Augments/SurgeField/Augment_SurgeField",
+    "rarity": 2,
+    "~class": "AugmentData"
+  },
   "Maps/ModeSpecificData/Augments/Overkill": {
     "AdditionalSpells": [
       "Maps/ModeSpecificData/Augments/Overkill/Augment_Overkill",
@@ -3807,8 +3829,8 @@
     "AugmentNameId": "BigShot",
     "AugmentPlatformId": 3018,
     "AugmentSmallIconPath": "assets/ux/kiwi/augments/icons/bigshot_small.tex",
-    "AugmentTooltipTra": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
-    "DescriptionTra": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.",
+    "AugmentTooltipTra": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
+    "DescriptionTra": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.",
     "NameTra": "Big Shot",
     "ResourceResolver": "0x3b382f22",
     "RootSpell": "Maps/ModeSpecificData/Augments/BigShot/Augment_BigShot",
