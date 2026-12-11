@@ -179,6 +179,18 @@ $manualHash.merge!({
     "ba0256ad" => "TankAugments",
     "86d9be15" => "HSPower",
     "0c7ef8ce" => "RandomAugmentBlacklist",
+
+    "78513f1c" => "Perks/Styles/Resolve/Titanborn",
+    "07ef5c21" => "Perks/Styles/Resolve/Demolish/Spells/SR_2026_S1_DemolishCooldown",
+    "6f0c6028" => "Perks/Styles/Precision/LethalTempo/Spells/Perks_LethalTempo_Mis2",
+    "720c64e1" => "Perks/Styles/Precision/LethalTempo/Spells/Perks_LethalTempo_Mis1",
+    "b918d910" => "Perks/Styles/Inspiration/FirstStrike/Spells/FirstStrike_Mis2",
+    "bc18ddc9" => "Perks/Styles/Inspiration/FirstStrike/Spells/FirstStrike_Mis1",
+    "ddb9cbb6" => "Perks/Styles/Domination/TreasureHunter/Spells/PerkBountyHunterVisualMissile",
+    "e87f781e" => "Perks/Styles/Sorcery/PhaseRush/Spells/PhaseRushBuff",
+    "f13d3e7a" => "Perks/Styles/Sorcery/DeathfireTouch/Spells/DeathfireTouchBurn",
+    "f7b50373" => "Perks/Styles/Precision/LethalTempo/Spells/Perks_LethalTempo_PerfectMis2",
+    "f8b50506" => "Perks/Styles/Precision/LethalTempo/Spells/Perks_LethalTempo_PerfectMis1",
 })
 
 def xxh3(s)
@@ -202,7 +214,7 @@ def fnv(item, size: 32)
         hash &= 4294967295
     }
     
-    return hash.to_s(16)
+    return sprintf("0x%08x", hash)
 end
 
 class LangHashWrapper
@@ -1196,7 +1208,7 @@ diff()
     }
     aramAugments.each { |augment|
         id = "Maps/ModeSpecificData/Augments/" + augment["apiName"]
-        idHex = "0x" + fnv(id.downcase)
+        idHex = fnv(id.downcase)
         if augmentList.include?(idHex)
             augmentList[augmentList.index(idHex)] = id
         end
@@ -1255,7 +1267,7 @@ diff()
     }
     aramAugments.each { |augment|
         id = "Maps/ModeSpecificData/Augments/" + augment["apiName"]
-        idHex = "0x" + fnv(id.downcase)
+        idHex = fnv(id.downcase)
         if augmentList.include?(idHex)
             augmentList[augmentList.index(idHex)] = id
         end
@@ -1388,7 +1400,7 @@ diff()
     }
     augments.each { |augment|
         id = "Maps/ModeSpecificData/Augments/" + augment["apiName"]
-        idHex = "0x" + fnv(id.downcase)
+        idHex = fnv(id.downcase)
         if augmentList.include?(idHex)
             augmentList[augmentList.index(idHex)] = id
         end
@@ -1497,7 +1509,7 @@ Dir.mkdir("characters/shared")
             champ.extend(Hashie::Extensions::DeepFind)
             dataNames = {}
             champ.deep_find_all("name")&.each { |n|
-                dataNames.store("0x#{fnv(n.downcase)}", n)
+                dataNames.store(fnv(n.downcase), n)
             }
 
             out.each { |filename, json|
@@ -1635,36 +1647,71 @@ Dir.mkdir("perks") unless Dir.exist?("perks")
 runes = nil
 File.open("temp/perks.ltk.json", 'rb') { |f| runes = JSON.parse(f.read()) }
 runes = runes.fetch("objects", runes)
-runes.delete_if { |k, v| !v["~class"].include?("Perk") || v["~class"] == "PerkConfig" || v["~class"].downcase.include?("vfx") }
-runes.transform_keys! { |k, v| 
-    next k if !k.start_with?("0x")
-    name = runes[k].dig("mIconTextureName")
-    next k if !name
-    name[7...name.length - 4]
-}
-runes = runes.sort_by { |k, v| k }.to_h
-runes = applyLang(runes)
-
-runes.each { |key, value|
-    next if key == "Perks/Template"
-    next if key.include?("Particles")
-
-    spl = key.split("/")
-    filename = spl[-1]
-    if value["~class"] == "PerkStyle"
-        path = spl.join("/")
-    else
-        n = -1
-        n = -2 if spl[-1] == spl[-2]
-        path = spl[0...n].join("/")
+runes = assetNameFix(applyLangKeys(applyLang(runes)))
+hashOut = []
+runes.transform_keys! { |key|
+    data = runes[key]
+    next key unless data.dig("particlePath")
+    particlePath = data.dig("particlePath")
+    objectPath = data.dig("objectPath")
+    truePath = fnv(particlePath.downcase)
+    if truePath == objectPath
+        hashOut.push("#{truePath[2..]} #{particlePath}")
+        next particlePath 
     end
-    temp = ""
-    path.split("/").each { |s| 
-        temp += "#{s}/"
-        Dir.mkdir(temp) unless Dir.exist?(temp)
-        
-    } unless Dir.exist?(path)
-    File.open(path + "/#{filename}.json", 'wb') { |f| f.write(JSON.pretty_generate(assetNameFix(value)))}
+    next objectPath
+}
+runes.each { |object, data|
+    next if object.include?("/Particles/")
+    paths = object.split("/")
+    paths.delete("Perks")
+    filename = paths[-1]
+    paths.delete(filename) unless data["~class"] == "PerkStyle"
+    s = "perks"
+    if !Dir.exist?(paths.join("/"))
+        paths.each { |path|
+            s += "/" + path
+            Dir.mkdir(s) unless Dir.exist?(s)
+        }
+    end
+
+    File.open(s + "/" + filename + ".json", 'wb') { |f|
+        f.write(JSON.pretty_generate(data))
+    }
 }
 
 print "done.\n"
+
+puts hashOut
+# runes.delete_if { |k, v| !v["~class"].include?("Perk") || v["~class"] == "PerkConfig" || v["~class"].downcase.include?("vfx") }
+# runes.transform_keys! { |k, v| 
+#     next k if !k.start_with?("0x")
+#     next runes[k].dig("mPerkName") if runes[k].dig("mPerkName")
+#     name = runes[k].dig("mIconTextureName")
+#     next k if !name
+#     name[7...name.length - 4]
+# }
+# runes = runes.sort_by { |k, v| k }.to_h
+# runes = applyLang(runes)
+
+# runes.each { |key, value|
+#     next if key == "Perks/Template"
+#     next if key.include?("Particles")
+
+#     spl = key.split("/")
+#     filename = spl[-1]
+#     if value["~class"] == "PerkStyle"
+#         path = spl.join("/")
+#     else
+#         n = -1
+#         n = -2 if spl[-1] == spl[-2]
+#         path = spl[0...n].join("/")
+#     end
+#     temp = ""
+#     path.split("/").each { |s| 
+#         temp += "#{s}/"
+#         Dir.mkdir(temp) unless Dir.exist?(temp)
+        
+#     } unless Dir.exist?(path)
+#     File.open(path + "/#{filename}.json", 'wb') { |f| f.write(JSON.pretty_generate(assetNameFix(value)))}
+# }

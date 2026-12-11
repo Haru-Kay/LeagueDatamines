@@ -1,0 +1,102 @@
+{
+  "mBuffs": [
+    {
+      "mBuffScriptName": "assets/perks/styles/resolve/titanborn/titanborn.lua",
+      "mBuffSpellObject": {
+        "mBuff": {
+          "mDescription": "<titleLeft>Titanborn</titleLeft><mainText>Gain increasing <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR> while in champion combat. At max stacks, gain size and periodically damage and slow enemies with your attacks.</mainText><postScriptLeft>Source: @SourceName@</postScriptLeft>",
+          "~class": "BuffData"
+        },
+        "~class": "SpellObject"
+      },
+      "~class": "PerkBuff"
+    },
+    {
+      "mBuffScriptName": "assets/perks/styles/resolve/titanborn/titanborncd.lua",
+      "mBuffSpellObject": {
+        "mBuff": {
+          "mDescription": "<titleLeft>Titanborn</titleLeft><mainText>Titanborn's empowered attack is on cooldown.</mainText><postScriptLeft>Source: @SourceName@</postScriptLeft>",
+          "~class": "BuffData"
+        },
+        "~class": "SpellObject"
+      },
+      "~class": "PerkBuff"
+    }
+  ],
+  "mDisplayNameLocalizationKey": "Titanborn",
+  "mDisplayStatLocalizationKey": "@f1@s",
+  "mEndOfGameStatDescriptions": [
+    "Max Stack Duration: @eogvar1@s",
+    "Champion Damage Dealt: @eogvar2@"
+  ],
+  "mIconTextureName": "0x57a2fbb1b44e3776",
+  "mLongDescLocalizationKey": "Gain up to @ResistPercMaxTT@% <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> while in champion combat. At max stacks, gain size and your attacks periodically damage and slow enemies in an area.<br><br>Damage: [@HPRatioMeleeTT@% Melee || @HPRatioRangedTT@% Ranged] Your Max Health<br>Slow: [@MoveSpeedModMeleeTT@% Melee || @MoveSpeedModRangedTT@% Ranged] for @MoveSpeedDuration@ second(s)",
+  "mMajorChangePatchVersion": "17.01",
+  "mPerkId": 8466,
+  "mPerkName": "Titanborn",
+  "mScript": {
+    "mSpellScriptData": {
+      "mCalculations": {
+        "MoveSpeedMod": {
+          "mDisplayAsPercent": true,
+          "mFormulaParts": [
+            {
+              "mNumber": 0.5,
+              "~class": "NumberCalculationPart"
+            }
+          ],
+          "mRangedMultiplier": {
+            "mNumber": 0.5,
+            "~class": "NumberCalculationPart"
+          },
+          "~class": "RangedModifiableGameCalculation"
+        },
+        "TotalDamage": {
+          "mFormulaParts": [
+            {
+              "mCoefficient": 0.03,
+              "mStat": 12,
+              "~class": "StatByCoefficientCalculationPart"
+            }
+          ],
+          "mRangedMultiplier": {
+            "mNumber": 0.5,
+            "~class": "NumberCalculationPart"
+          },
+          "mSimpleTooltipCalculationDisplay": 4,
+          "~class": "RangedModifiableGameCalculation"
+        }
+      },
+      "mEffectAmount": {
+        "HPRatioMeleeTT": 3.0,
+        "ResistPerc": 0.01,
+        "ResistDurationNonPeriodic": 4.0,
+        "MoveSpeedModRangedTT": 25.0,
+        "SlowRadius": 350.0,
+        "HPRatioRangedTT": 1.5,
+        "ResistPercMaxTT": 7.0,
+        "ResistDurationPeriodic": 2.0,
+        "MoveSpeedModMeleeTT": 50.0,
+        "SlowCD": 7.0,
+        "MaxStacks": 7.0,
+        "MoveSpeedDuration": 0.5,
+        "SizeIncrease": 0.15
+      },
+      "~class": "PerkScriptData"
+    },
+    "mSpellScriptName": "assets/perks/styles/resolve/titanborn/titanborn.lua",
+    "~class": "PerkScript"
+  },
+  "mShortDescLocalizationKey": "Gain increasing <scaleArmor>Armor</scaleArmor>, <scaleMR>Magic Resist</scaleMR> while in champion combat. At max stacks, gain size and periodically damage and slow enemies with your attacks.",
+  "mTooltipNameLocalizationKey": "Each second in champion combat, gain +@ResistPerc*100@% <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>, up to @MaxStacks@ stacks. When you reach max stacks, become <keywordMajor>Titanic</keywordMajor>.<br><br><keywordMajor>Titanic</keywordMajor>: Gain @SizeIncrease*100@% size. %i:OnHit% <spellName>On-Hitting</spellName> a Champion, unleash a shockwave around them, dealing <font color='#48C4B7'>@TotalDamage@</font> bonus <lol-uikit-tooltipped-keyword key='LinkTooltip_Description_AdaptiveDmg'><font color='#48C4B7'>adaptive damage</font></lol-uikit-tooltipped-keyword> and <status>Slow</status> enemies for @f3@% for @MoveSpeedDuration.2@s (Area and Slow Amount scale with player size; @SlowCD@ seconds cooldown).<br><br>Time spent at max stacks: @f1@s<br>Pre-mitigation Champion Damage Dealt: @f2@<br><br><rules>Champion Combat counts @ResistDurationNonPeriodic@s for non-periodic damage, reduced to @ResistDurationPeriodic@s for periodic damage.</rules>",
+  "mVFXResourceResolver": {
+    "resourceMap": {
+      "0x18825408": "0x0aee9e38",
+      "0xc06e7947": "0xcc747137",
+      "0xca08f0b1": "0x7f1c54c1",
+      "0xe3797a90": "0x4afec480"
+    },
+    "~class": "ResourceResolver"
+  },
+  "~class": "Perk"
+}
