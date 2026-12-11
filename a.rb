@@ -96,24 +96,33 @@ File.open("lang/stringtable.json", 'rb') { |f|
         pool.post {
             begin
                 text = v
-                while text[/@(.*?)@/]
-                    matchData = $~.dup
-                    var = matchData[1]
+                while text[/@(.*?)@/] || text[/\{\{(.*?)\}\}/]
+                    matchData = text.match(/@(.*?)@/)
+                    matchData ||= text.match(/\{\{(.*?)\}\}/)
+                    next if !matchData
+                    var = matchData[1]&.strip
+                    text = matchData.post_match
                     if !var.include?(" ")
+                        var = var.split(":")[1] if var.include?(":")
                         var = var.split("*")[0] if var.include?("*")
+                        var = var.split(".")[0] if var.include?(".")
                     
                         if !$manualHash.value?(var)
+                            if var.include?(".")
+                                puts var
+                                puts "what the hell"
+                                exit
+                            end
                             h = fnv(var.downcase)
                             $manualHash.store(h, var) unless $manualHash.key?(h)
                         end
                     end
-                    text = matchData.post_match
                 end
             rescue
                 e = $!
                 btrace = ""
                 if e.backtrace
-                    maxlength = true ? 25 : 10
+                    maxlength = 1
                     e.backtrace[0, maxlength].each { |i| btrace += "#{i}\n" }
                 end
                 puts e.message
@@ -121,6 +130,7 @@ File.open("lang/stringtable.json", 'rb') { |f|
                 puts k.inspect
                 puts text.inspect
                 puts matchData.inspect
+                puts $~.inspect
                 exit
             end
         }
